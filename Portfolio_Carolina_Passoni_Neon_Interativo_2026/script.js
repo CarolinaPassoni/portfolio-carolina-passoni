@@ -1,68 +1,94 @@
 'use strict';
-const projects=[
-  {id:'evidencia',name:'Evidência+',number:'01',category:'GESTÃO DE EVIDÊNCIAS',groups:['software','ia'],role:'NOVO · SOFTWARE AUTORAL',tag:'DOCUMENTAÇÃO INTELIGENTE',image:'/assets/evidencia-plus-hero.avif',short:'Plataforma de registros e evidências com inteligência artificial, ditado por voz, fotos e documentos Word/PDF.',description:'Evidência+ é uma plataforma web criada para organizar e documentar atividades, oficinas, mentorias, reuniões e parcerias. Foi desenvolvida para facilitar o registro de informações e a elaboração de evidências institucionais, com apoio de inteligência artificial.',participation:'Concepção e desenvolvimento do software por Carolina Passoni, com estruturação dos formulários, recursos de registro, geração de documentos e evolução da aplicação.',details:'Cadastro de atividades em etapas, armazenamento de registros e fotos, ditado por voz em campos de texto, uso configurável de IA na redação e exportação em Word editável e PDF. Utiliza hospedagem no Render e banco PostgreSQL/Neon, com recursos em evolução.',stack:['Aplicação web','IA','Voz','Word / PDF','PostgreSQL','Neon'],url:'https://evidencia-cerne.onrender.com/',repository:'https://github.com/CarolinaPassoni/evidencia_cerne',isNew:true},
-  {id:'nexo',name:'Nexo-Tax',number:'01',category:'PLATAFORMA FISCAL',groups:['software','ia'],role:'DESENVOLVIMENTO AUTORAL',tag:'SOFTWARE & AUTOMAÇÃO',image:'/assets/nexo-tax-hero.avif',short:'Plataforma de gestão fiscal e contábil com organização de clientes, documentos, certidões e integrações.',description:'Software de apoio à gestão fiscal e contábil que reúne rotinas de escritórios, consulta de informações e processos digitais. Integrações com sistemas externos e automações são partes importantes da arquitetura.',participation:'Projeto de software desenvolvido por Carolina. Estruturação da solução, implementação das rotinas, interfaces, integrações e evolução do produto.',details:'Gestão de escritórios e clientes, serviços fiscais, integração com Certum e ambiente e-CAC/SERPRO, webhooks, autenticação e recursos de automação. Parte das integrações pode estar em homologação ou validação em produção.',stack:['PHP','JavaScript','MySQL','APIs','Integrações','IA']},
-  {id:'saudepay',name:'SaúdePay',number:'02',category:'AUTOMAÇÃO EM SAÚDE',groups:['software','ia'],role:'DESENVOLVIMENTO DE SOFTWARE',tag:'IA & CONCILIAÇÃO',image:'/assets/saudepay-hero.avif',short:'Agente de conferência médica para cruzar pagamentos, encontrar divergências e facilitar análises.',description:'Solução para apoiar a comparação de registros de procedimentos e movimentações financeiras, reduzindo o trabalho manual de conferência.',participation:'Desenvolvimento de uma ferramenta voltada à automação e à análise de dados, com extração e organização de informações para conferência.',details:'Conciliação de extratos com registros do Apolo, identificação de glosas, inconsistências e pendências, emissão de relatórios e uso opcional de inteligência artificial.',stack:['Python','Streamlit','Excel','PDF','Gemini']},
-  {id:'altabus',name:'AltaBus',number:'03',category:'MOBILIDADE INTELIGENTE',groups:['software'],role:'SISTEMA WEB',tag:'MOBILIDADE & DADOS',image:'/assets/altabus-hero.avif',short:'Sistema de transporte escolar com gestão de usuários, pontos e rastreamento de veículos.',description:'Aplicação web voltada à organização do transporte escolar e à visualização de informações de rotas, usuários e veículos.',participation:'Desenvolvimento e evolução de sistema web, incluindo estrutura de serviços, dados e integrações.',details:'Cadastro e gerenciamento de perfis, veículos e pontos de embarque. API com Node.js e Express, PostgreSQL e Prisma, além de integração prevista com o rastreamento Traccar.',stack:['Node.js','Express','PostgreSQL','Prisma','GPS']},
-  {id:'protatica',name:'PROTÁTICA',number:'04',category:'ANÁLISE ESPORTIVA',groups:['software','ia'],role:'PROJETO DE IA',tag:'ANÁLISE TÁTICA DE FUTEBOL',image:'/assets/protatica-analise-esportiva-2026.avif',short:'Análise esportiva de futebol: desempenho, posicionamento dos jogadores e estratégias com apoio de IA.',description:'Projeto de análise esportiva focado em futebol, com interpretação tática de partidas, movimentação de jogadores, mapas de calor e indicadores de desempenho.',participation:'Desenvolvimento e evolução da solução tecnológica de análise esportiva.',details:'Análise de vídeos e dados das partidas, leitura de formações e jogadas, posicionamento, mapas de calor, comparação de estatísticas e relatórios apoiados por IA.',stack:['React','TypeScript','Node.js','Dados','Gemini']},
-  {id:'brincando',name:'Brincando de Startups',number:'05',category:'EDUCAÇÃO EMPREENDEDORA',groups:['educacao'],role:'COAUTORIA',tag:'GAMIFICAÇÃO',image:'/assets/brincando-startups-hero.avif',short:'Oficina gamificada para transformar desafios e ideias em propostas empreendedoras.',description:'Experiência de aprendizagem que utiliza desafios de inovação para estimular ideação, trabalho em equipe, prototipagem e apresentação de soluções entre estudantes.',participation:'Coautoria da oficina Brincando de Startups e de relato sobre a iniciativa apresentado na 36ª Conferência Anprotec (2026).',details:'Metodologias ativas, dinâmicas de empreendedorismo inovador, colaboração e prototipagem aplicadas ao contexto educacional.',stack:['Gamificação','Metodologias ativas','Educação','Empreendedorismo']},
-  {id:'robot',name:'ROBOT-G',number:'06',category:'ROBÓTICA EDUCACIONAL',groups:['educacao'],role:'MENTORIA & FORMAÇÃO',tag:'TECNOLOGIA & ENSINO',image:'/assets/robot-g-hero.avif',short:'Educação pela robótica, programação e desafios técnicos em equipe.',description:'Participação em uma equipe de robótica que mobiliza estudantes em desafios de engenharia, lógica, criatividade e resolução de problemas.',participation:'Orientação e apoio pedagógico em projetos de robótica, programação e preparação técnica de estudantes para desafios e competições.',details:'Práticas de prototipagem, desenvolvimento de habilidades computacionais e trabalho colaborativo com estudantes.',stack:['Robótica','Programação','Lógica','Mentoria']},
-  {id:'neuro',name:'NeuroReviver',number:'07',category:'SAÚDE & INOVAÇÃO',groups:['ia','educacao'],role:'COAUTORIA CIENTÍFICA',tag:'HEALTHTECH',image:'/assets/neuroreviver-hero.avif',short:'Produção técnico-científica sobre a trajetória de inovação de uma startup de saúde.',description:'Contribuição acadêmica no relato da trajetória de desenvolvimento de uma iniciativa capixaba na área de tecnologia e saúde.',participation:'Coautoria de trabalho apresentado em formato de pôster na 36ª Conferência Anprotec, em 2026.',details:'Estudo e comunicação técnico-científica sobre ambientes de inovação, amadurecimento de projetos e construção de iniciativas de saúde.',stack:['Pesquisa','Inovação','HealthTech','Coautoria']}
-];
-const order=['nexo','saudepay','altabus','protatica','brincando','robot','neuro','evidencia'];
-projects.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));
+(() => {
+  const root = document.documentElement;
+  const themeToggle = document.querySelector('.theme-toggle');
+  let theme = 'dark';
+  try { theme = localStorage.getItem('cp-softwarehouse-theme') || 'dark'; } catch {}
+  const applyTheme = (value) => {
+    root.dataset.theme = value === 'light' ? 'light' : 'dark';
+    themeToggle?.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Ativar tema escuro' : 'Ativar tema claro');
+    try { localStorage.setItem('cp-softwarehouse-theme', root.dataset.theme); } catch {}
+  };
+  applyTheme(theme);
+  themeToggle?.addEventListener('click', () => applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light'));
 
-const brand={
- nexo:{accent:'#00b9ff',badge:'Gestão e Tributos',icon:'▥',filter:['tecnologia','gestao'],teaser:'Plataforma inteligente para gestão fiscal e contábil.'},
- saudepay:{accent:'#0be4c8',badge:'Saúde e Gestão',icon:'♡',filter:['tecnologia','saude','gestao'],teaser:'Conferência médica, conciliação e análise de pagamentos.'},
- altabus:{accent:'#ff9c26',badge:'Mobilidade',icon:'▣',filter:['tecnologia','gestao'],teaser:'Solução para gestão e organização do transporte escolar.'},
- protatica:{accent:'#d232ff',badge:'Análise Esportiva',icon:'⚽',filter:['tecnologia','esporte'],teaser:'Análise tática de futebol, desempenho e estatísticas com IA.'},
- brincando:{accent:'#f344d7',badge:'Educação Empreendedora',icon:'✦',filter:['educacao'],teaser:'Oficina de empreendedorismo e inovação para estudantes.'},
- robot:{accent:'#008fff',badge:'Robótica e Inovação',icon:'⚙',filter:['tecnologia','educacao'],teaser:'Robótica educacional, programação e cultura maker.'},
- neuro:{accent:'#00e27b',badge:'Saúde e Inovação',icon:'✺',filter:['saude','educacao'],teaser:'Coautoria científica sobre inovação em uma startup de saúde.'},
- evidencia:{accent:'#bc45ff',badge:'Gestão de Evidências',icon:'▤',filter:['tecnologia','gestao'],teaser:'Registros inteligentes com IA, voz, fotos e Word/PDF.'}
-};
-const $=selector=>document.querySelector(selector);
-const $$=selector=>Array.from(document.querySelectorAll(selector));
-const grid=$('#projects-grid');
-const docDialog=$('#project-dialog');
-const dialogContent=$('#modal-content');
-let lastFocus=null;
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const obs=(!reduced&&'IntersectionObserver' in window)?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}}),{threshold:.04,rootMargin:'0px 0px 40px 0px'}):null;
-function reveal(root=document){root.querySelectorAll('.reveal:not(.visible)').forEach(el=>obs?obs.observe(el):el.classList.add('visible'))}
-function renderProjects(){
- grid.innerHTML=projects.map((p,i)=>{const b=brand[p.id];return `<article class="project-card reveal" data-filters="${b.filter.join(' ')}" style="--project-accent:${b.accent}" aria-label="Projeto ${p.name}">
- <div class="project-media"><img src="${p.image}" alt="Arte conceitual do projeto ${p.name}" loading="lazy" decoding="async"></div>
- <div class="project-content"><div class="project-top"><span class="project-symbol" aria-hidden="true">${b.icon}</span><span class="project-category">${b.badge}</span></div><h3>${p.name}</h3><p class="project-copy">${b.teaser}</p><div class="project-bottom"><span class="project-role">${p.id==='evidencia'?'NOVO PROJETO':p.role}</span><button class="project-open" type="button" data-project="${p.id}" aria-label="Ver detalhes de ${p.name}">↗</button></div></div></article>`}).join('');
- reveal(grid);
-}
-renderProjects();reveal();
-function setFilter(filter){let visible=0;$$('.filter-chip').forEach(b=>{const a=b.dataset.filter===filter;b.classList.toggle('active',a);b.setAttribute('aria-pressed',String(a))});$$('.project-card').forEach(card=>{const show=filter==='todos'||card.dataset.filters.split(' ').includes(filter);card.hidden=!show;if(show){visible++;card.classList.add('visible')}});$('#filter-counter').textContent=`${visible} ${visible===1?'projeto exibido':'projetos exibidos'}`;}
-$('#project-filters').addEventListener('click',e=>{const btn=e.target.closest('[data-filter]');if(btn)setFilter(btn.dataset.filter)});
-function openProject(id){const p=projects.find(p=>p.id===id);if(!p)return;const b=brand[id];lastFocus=document.activeElement;
- dialogContent.innerHTML=`<div class="modal-cover"><img src="${p.image}" alt="Arte conceitual do projeto ${p.name}"></div><div class="modal-body"><div class="modal-eyebrow">${b.badge.toUpperCase()} · ${p.role}</div><h2 id="dialog-title">${p.name}</h2><p>${p.description}</p><div class="modal-sections"><section class="modal-section"><h3>MINHA PARTICIPAÇÃO</h3><p>${p.participation}</p></section><section class="modal-section"><h3>RECURSOS E OBJETIVOS</h3><p>${p.details}</p></section></div><div class="modal-tags">${p.stack.map(x=>`<span>${x}</span>`).join('')}</div><div class="modal-actions">${p.url?`<a href="${p.url}" target="_blank" rel="noopener noreferrer">Acessar o sistema ↗</a>`:''}${p.repository?`<a class="secondary" href="${p.repository}" target="_blank" rel="noopener noreferrer">Ver código ↗</a>`:''}<a class="secondary" href="#contato" data-close-contact>Conversar sobre o projeto ↗</a></div></div>`;
- docDialog.showModal();document.body.classList.add('modal-open');$('#modal-close').focus();
-}
-function closeModal(){if(docDialog.open)docDialog.close();document.body.classList.remove('modal-open');lastFocus?.focus?.()}
-grid.addEventListener('click',e=>{const b=e.target.closest('[data-project]');if(b)openProject(b.dataset.project)});
-$('#modal-close').addEventListener('click',closeModal);
-docDialog.addEventListener('click',e=>{if(e.target===docDialog)closeModal();if(e.target.closest('[data-close-contact]'))closeModal()});
-docDialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');lastFocus?.focus?.()});
-// Main navigation
-const menuBtn=$('#menu-toggle'),nav=$('#main-nav');
-menuBtn.addEventListener('click',()=>{const open=menuBtn.getAttribute('aria-expanded')!=='true';menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');nav.classList.toggle('open',open)});
-nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');if(docDialog.open)closeModal()}});
-// Theme preference
-const themeToggle=$('#theme-toggle');
-function setTheme(light){document.body.classList.toggle('light',light);themeToggle.setAttribute('aria-label',light?'Ativar tema escuro':'Ativar tema claro');try{localStorage.setItem('cp-neon-theme',light?'light':'dark')}catch{}}
-try{setTheme(localStorage.getItem('cp-neon-theme')==='light')}catch{}
-themeToggle.addEventListener('click',()=>setTheme(!document.body.classList.contains('light')));
-// WhatsApp contact form
-$('#contact-form').addEventListener('submit',e=>{e.preventDefault();const name=$('#contact-name').value.trim(),subject=$('#contact-subject').value,message=$('#contact-message').value.trim();const text=[`Olá, Carolina! Vi seu portfólio e gostaria de conversar sobre ${subject}.`,name?`Meu nome é ${name}.`:'',message?`Minha mensagem: ${message}`:''].filter(Boolean).join('\n\n');window.open('https://wa.me/5528999863947?text='+encodeURIComponent(text),'_blank','noopener,noreferrer')});
-// Scroll progress and active section
-const navLinks=$$('.nav-link');let ticking=false;
-function updateScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const max=document.documentElement.scrollHeight-innerHeight;$('#scroll-progress').style.width=(max>0?100*scrollY/max:0)+'%';let active='inicio';for(const section of $$('main > section[id]'))if(section.getBoundingClientRect().top<innerHeight*.4)active=section.id;if(scrollY<110)active='inicio';navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+active));ticking=false})}
-window.addEventListener('scroll',updateScroll,{passive:true});window.addEventListener('resize',updateScroll);updateScroll();
-$('#year').textContent=String(new Date().getFullYear());
+  const menuToggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.main-nav');
+  const closeMenu = () => {
+    nav?.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    menuToggle?.setAttribute('aria-label', 'Abrir menu');
+  };
+  menuToggle?.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+    nav?.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  });
+  nav?.addEventListener('click', (event) => { if (event.target.closest('a')) closeMenu(); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuToggle?.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.site-header')) closeMenu();
+  });
+  window.matchMedia('(min-width:901px)').addEventListener('change', (event) => { if (event.matches) closeMenu(); });
+  document.querySelectorAll('[data-year]').forEach((element) => { element.textContent = String(new Date().getFullYear()); });
+
+  const interest = document.querySelector('#contact-interest');
+  const message = document.querySelector('#contact-message');
+  document.querySelectorAll('[data-interest]').forEach((link) => {
+    link.addEventListener('click', () => { if (interest) interest.value = link.dataset.interest; });
+  });
+  const params = new URLSearchParams(window.location.search);
+  const requestedInterest = params.get('interesse');
+  if (interest && [...interest.options].some((option) => option.value === requestedInterest)) interest.value = requestedInterest;
+  if (message && params.get('projeto')) message.value = `Gostaria de conversar sobre o projeto ${params.get('projeto').slice(0, 120)}.`;
+
+  const form = document.querySelector('#contact-form');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const nameInput = document.querySelector('#contact-name');
+    const name = nameInput.value.trim();
+    const details = message.value.trim();
+    nameInput.setCustomValidity(name ? '' : 'Informe seu nome.');
+    message.setCustomValidity(details ? '' : 'Conte brevemente o que você precisa.');
+    if (!form.reportValidity()) return;
+    const company = document.querySelector('#contact-company').value.trim();
+    const deadline = document.querySelector('#contact-deadline').value;
+    const budget = document.querySelector('#contact-budget').value;
+    const text = [
+      'Olá, Carolina! Conheci a Software House e gostaria de conversar sobre um projeto.',
+      `Nome: ${name}`,
+      company ? `Empresa: ${company}` : '',
+      `Interesse: ${interest.selectedOptions[0].textContent}`,
+      `Quando pretendo começar: ${deadline}`,
+      `Investimento: ${budget}`,
+      `O que preciso: ${details}`
+    ].filter(Boolean).join('\n\n');
+    const url = 'https://wa.me/5528999863947?text=' + encodeURIComponent(text);
+    window.location.assign(url);
+  });
+  document.querySelectorAll('#contact-name, #contact-message').forEach((input) => {
+    input.addEventListener('input', () => input.setCustomValidity(''));
+  });
+
+  if (nav && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        nav.querySelectorAll('a').forEach((link) => {
+          const active = link.getAttribute('href') === '#' + entry.target.id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
+    document.querySelectorAll('main > section[id]').forEach((section) => observer.observe(section));
+  }
+})();

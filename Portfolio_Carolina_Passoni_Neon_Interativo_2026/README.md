@@ -1,24 +1,45 @@
-# Portfólio de Carolina Passoni
+# Carolina Passoni | Software House
 
-Esta é a versão completa, responsiva e interativa do portfólio pessoal.
+Site institucional reorganizado a partir do portfólio fornecido em novembro de 2026.
 
-## Arquivos do site
+## Estrutura
 
-- `index.html`: página principal, com projetos, trajetória e contato.
-- `styles.css`: visual neon e ajustes para celular, tablet e computador.
-- `script.js`: menu responsivo, filtros, detalhes dos projetos, tema e contato via WhatsApp.
-- `assets/`: todas as imagens dos projetos, imagem principal, ícone e currículo.
+- Página inicial: proposta de valor, três serviços, projetos, processo de entrega, apresentação da responsável, educação e pesquisa, perguntas frequentes e contato.
+- Nove páginas individuais de projetos, preservando as diferentes participações de Carolina.
+- Página de privacidade explicando o formulário, o WhatsApp e a preferência de tema.
+- Layout responsivo e temas claro/escuro. Fontes locais; sem dependências de construção.
 
-## Como este repositório está configurado
+## Conteúdo comercial
 
-O Vercel publica os arquivos que estão nesta pasta:
+- Serviços: sistemas sob medida, automação e integração, manutenção e evolução.
+- Memora IA e Evidência+ aparecem como projetos autorais com disponibilidade sob consulta.
+- PROTÁTICA aparece como projeto em desenvolvimento e validação de MVP. As funcionalidades planejadas não são apresentadas como oferta comercial pronta.
+- Nexo-Tax, SaúdePay e AltaBus ficam em outros projetos de tecnologia.
+- Brincando de Startups, ROBOT-G e NeuroReviver ficam na área de educação e pesquisa, com atribuição correta de coautoria ou mentoria.
+- Não foram criados depoimentos, clientes, indicadores de desempenho ou resultados sem comprovação.
+- As imagens existentes são identificadas como artes de apresentação, não como capturas de telas dos sistemas.
 
-`Portfolio_Carolina_Passoni_Neon_Interativo_2026`
+## Contato
 
-**Não crie outra pasta paralela**, como `Portfolio_Carolina_Passoni_Responsivo_Todas_as_Telas`. Atualize os arquivos desta pasta e envie para a branch `main`. O Vercel ligado ao GitHub publicará o commit automaticamente.
+O formulário abre o WhatsApp informado no arquivo original: +55 28 99986-3947. O visitante revisa e envia a mensagem no próprio aplicativo. O site não mantém cadastro dos campos. O e-mail de atendimento foi preservado.
 
-Para fazer o envio pela interface do GitHub, abra esta pasta no repositório, clique em `Add file > Upload files`, selecione `index.html`, `styles.css`, `script.js`, `README.md` e a pasta `assets` com seu conteúdo, e confirme em `Commit changes`. Não envie somente o arquivo ZIP.
+Nome e problema são obrigatórios. Empresa, interesse, prazo e contexto de investimento ajudam a preparar o atendimento. Não há envio automático de mensagem nem cobrança.
 
-Site estático, sem instalação de dependências ou etapa de build.
+## Publicação
 
-**Nota:** As imagens são artes ilustrativas dos projetos, não logomarcas oficiais.
+Esta pasta contém o site completo. Pode ser publicado diretamente em hospedagem estática.
+
+Para atualizar o repositório Vercel/GitHub original, use os arquivos do ZIP entregue dentro da pasta `Portfolio_Carolina_Passoni_Neon_Interativo_2026`, preservada para manter a compatibilidade com a configuração anterior.
+
+O site funciona sem etapa de build. Ao migrar para outro domínio, ajuste `og:image` nas páginas HTML para o endereço público correspondente de `assets/social-card.png`.
+
+## Edição
+
+- `index.html`: apresentação e formulário.
+- `styles.css`: aparência e responsividade.
+- `script.js`: tema, navegação e encaminhamento ao WhatsApp.
+- `projetos/*.html`: textos e páginas dos projetos.
+- `privacidade.html`: informações de privacidade.
+- `assets`: imagens, currículo, fonte e licença.
+
+Atualize estágios, recursos e disponibilidade sempre que os projetos evoluírem. A licença da fonte Manrope acompanha os arquivos em `assets/Manrope-OFL.txt`.
